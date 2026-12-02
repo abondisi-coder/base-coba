@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="BASE COBA: consulta de información operativa de Cobranza Calidad.">
+  <title>BASE COBA | Cobranza Calidad</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BASE COBA, inicio" id="home-link">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>BASE <strong>COBA</strong></span>
+    </a>
+    <div class="topbar-actions">
+      <span class="status-label"><span class="status-dot"></span> Cobranza Calidad</span>
+      <button class="button button-quiet supervisor-entry" id="supervisor-open" type="button">Modo Supervisora</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome-view" id="welcome-view">
+      <div class="welcome-copy">
+        <p class="eyebrow">BASE OPERATIVA</p>
+        <h1>Información clara.<br><span>Gestión de calidad.</span></h1>
+        <p class="intro">Consulta la información operativa de tu cartera en un solo lugar.</p>
+      </div>
+      <form class="welcome-card" id="portfolio-form">
+        <div class="card-icon" aria-hidden="true">↗</div>
+        <h2>Ingresar a la cartera</h2>
+        <p>Selecciona una cartera para consultar su información.</p>
+        <label for="portfolio-select">Cartera</label>
+        <select id="portfolio-select" name="portfolio" required>
+          <option value="" selected disabled>Selecciona una cartera</option>
+        </select>
+        <button class="button button-primary button-wide" type="submit">Ingresar a la cartera</button>
+        <p class="form-error" id="welcome-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="workspace-view" id="workspace-view" hidden>
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">CENTRO DE CONSULTA</p>
+          <h1>Información de cartera</h1>
+        </div>
+        <label class="active-portfolio" for="active-portfolio-select">
+          <span>CARTERA ACTIVA</span>
+          <select id="active-portfolio-select" aria-label="Cambiar cartera activa"></select>
+        </label>
+        <button class="button button-secondary" id="return-home" type="button">VOLVER AL INICIO</button>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Secciones de la cartera"></nav>
+
+      <section class="content-panel" aria-live="polite">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow" id="section-eyebrow">CONSULTA OPERATIVA</p>
+            <h2 id="section-title"></h2>
+            <p class="section-description" id="section-description"></p>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">Buscar en esta pestaña</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Buscar en esta pestaña…" autocomplete="off">
+          </label>
+        </div>
+        <div class="record-list" id="record-list"></div>
+        <p class="empty-state" id="empty-state" hidden>No hay información en esta pestaña todavía.</p>
+        <p class="empty-state" id="no-results" hidden>No se encontraron resultados para esta búsqueda.</p>
+        <p class="read-only-note"><span aria-hidden="true">ⓘ</span> Información de consulta. Para solicitar una actualización, contacta a tu supervisora.</p>
+      </section>
+    </section>
+
+    <section class="supervisor-view" id="supervisor-view" hidden>
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">GESTIÓN DE CONTENIDO</p>
+          <h1>Modo Supervisora</h1>
+          <p class="section-description">Los cambios son borradores locales. Para que los operadores los vean, publica el archivo data.js actualizado.</p>
+        </div>
+        <button class="button button-secondary" id="supervisor-close" type="button">Volver a consulta</button>
+      </div>
+      <div class="supervisor-toolbar">
+        <label>
+          <span>Cartera</span>
+          <select id="editor-portfolio"></select>
+        </label>
+        <label>
+          <span>Pestaña</span>
+          <select id="editor-tab"></select>
+        </label>
+        <div class="toolbar-actions">
+          <button class="button button-secondary" id="export-data" type="button">Exportar JSON</button>
+          <button class="button button-secondary" id="export-source" type="button">Descargar data.js</button>
+          <label class="button button-secondary file-button" for="import-file">Importar JSON</label>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <div class="editor-layout">
+        <form class="editor-form" id="record-form">
+          <input id="record-id" type="hidden">
+          <h2 id="editor-form-title">Agregar información</h2>
+          <label for="record-title">Título <span class="required-mark">*</span></label>
+          <input id="record-title" name="title" maxlength="140" required>
+          <label for="record-summary">Resumen</label>
+          <textarea id="record-summary" name="summary" rows="3" maxlength="500"></textarea>
+          <label for="record-detail">Detalle</label>
+          <textarea id="record-detail" name="detail" rows="5" maxlength="5000"></textarea>
+          <div class="form-row">
+            <div>
+              <label for="record-validity">Vigencia</label>
+              <input id="record-validity" name="validity" maxlength="120" placeholder="Ej.: Confirmar vigencia">
+            </div>
+            <div>
+              <label for="record-link">Enlace</label>
+              <input id="record-link" name="link" type="url" maxlength="1000" placeholder="https://…">
+            </div>
+          </div>
+          <div class="editor-actions">
+            <button class="button button-primary" type="submit">Guardar información</button>
+            <button class="button button-quiet" id="cancel-edit" type="button" hidden>Cancelar edición</button>
+          </div>
+          <p class="form-error" id="editor-error" role="alert" hidden></p>
+          <p class="form-success" id="editor-success" role="status" hidden></p>
+        </form>
+        <section class="editor-records" aria-label="Información existente">
+          <div class="editor-records-heading">
+            <h2>Contenido de esta pestaña</h2>
+            <span id="record-count"></span>
+          </div>
+          <div id="editor-record-list"></div>
+        </section>
+      </div>
+      <p class="supervisor-warning">La importación reemplaza la base local completa. Verifica el archivo antes de continuar. El PIN es visible en el código y solo limita este borrador local; la autorización real para actualizar el sitio depende de tu cuenta de publicación.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>BASE COBA <span aria-hidden="true">·</span> Cobranza Calidad</span>
+    <span>Consulta de información operativa</span>
+  </footer>
+
+  <dialog class="pin-dialog" id="pin-dialog" aria-labelledby="pin-title">
+    <form method="dialog" id="pin-form">
+      <button class="dialog-close" type="button" id="pin-cancel" aria-label="Cerrar">×</button>
+      <p class="eyebrow">ACCESO RESTRINGIDO</p>
+      <h2 id="pin-title">Modo Supervisora</h2>
+      <p>Ingresa el PIN configurado para administrar la información.</p>
+      <label for="pin-input">PIN</label>
+      <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" required>
+      <p class="form-error" id="pin-error" role="alert" hidden>PIN incorrecto. Intenta nuevamente.</p>
+      <button class="button button-primary button-wide" type="submit">Continuar</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
